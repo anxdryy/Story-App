@@ -1,0 +1,141 @@
+// =============================================
+// _base.scss — Base & Reset Styles
+// =============================================
+@use 'variables' as v;
+@use 'mixins' as m;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: v.$font-body;
+  font-weight: 400;
+  color: v.$color-text-primary;
+  background-color: v.$color-bg;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: v.$font-display;
+  line-height: 1.2;
+}
+
+a {
+  color: v.$color-accent;
+  text-decoration: none;
+  transition: color v.$transition-fast;
+
+  &:hover {
+    color: v.$color-accent-light;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// ---- Page Wrapper ----
+.page {
+  min-height: 100vh;
+  @include m.flex-column;
+
+  &__content {
+    flex: 1;
+    padding: v.$spacing-2xl 0;
+  }
+}
+
+// ---- Section ----
+.section {
+  padding: v.$spacing-3xl 0;
+
+  &__title {
+    @include m.section-header;
+    margin-bottom: v.$spacing-xl;
+  }
+
+  &__subtitle {
+    font-size: v.$font-size-lg;
+    color: v.$color-text-secondary;
+    margin-top: -#{v.$spacing-md};
+    margin-bottom: v.$spacing-xl;
+  }
+}
+
+// ---- Badge ----
+.badge-date {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$spacing-xs;
+  padding: v.$spacing-xs v.$spacing-md;
+  background: rgba(v.$color-accent, 0.1);
+  color: v.$color-accent;
+  border-radius: v.$radius-full;
+  font-size: v.$font-size-xs;
+  font-weight: 600;
+}
+
+// ---- Empty State ----
+.empty-state {
+  @include m.flex-column;
+  align-items: center;
+  gap: v.$spacing-md;
+  padding: v.$spacing-3xl v.$spacing-xl;
+  text-align: center;
+  color: v.$color-text-muted;
+
+  i {
+    font-size: 3rem;
+    opacity: 0.4;
+  }
+
+  p {
+    font-size: v.$font-size-lg;
+  }
+}
+
+// ---- Loading Skeleton ----
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: v.$radius-md;
+}
+
+@keyframes skeleton-loading {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ---- Fade In Animation ----
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeInUp 0.5s ease forwards;
+
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.07}s;
+    }
+  }
+}

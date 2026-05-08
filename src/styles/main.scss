@@ -1,0 +1,226 @@
+// =============================================
+// main.scss — Main Sass Entry Point
+// Menggunakan @use untuk semua modul (bukan @import)
+// Bootstrap menggunakan @import karena masih legacy
+// =============================================
+
+// CATATAN: @use harus ada di PALING ATAS (sebelum @import apapun)
+// Custom Sass Modules dengan @use
+@use 'variables' as v;
+@use 'mixins' as m;
+@use 'base';
+@use 'navbar';
+@use 'cards';
+@use 'forms';
+@use 'about';
+
+// Bootstrap (masih pakai @import karena dependency internal mereka pakai @import)
+@import "bootstrap/scss/bootstrap";
+
+// =============================================
+// Bootstrap Component Customizations
+// (Kriteria: kustomisasi minimal 5 komponen)
+// =============================================
+
+// 1. Custom Navbar Bootstrap override
+.navbar {
+  padding: v.$spacing-md 0;
+  font-family: v.$font-body;
+}
+
+// 2. Custom Card Bootstrap
+.card {
+  border: none;
+  border-radius: v.$radius-xl;
+  box-shadow: v.$shadow-card;
+  overflow: hidden;
+  transition: transform v.$transition-base, box-shadow v.$transition-base;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: v.$shadow-lg;
+  }
+}
+
+// 3. Custom Button Bootstrap
+.btn-primary {
+  background: v.$color-accent;
+  border-color: v.$color-accent;
+  border-radius: v.$radius-full;
+  font-weight: 600;
+  padding: v.$spacing-sm v.$spacing-xl;
+  font-family: v.$font-body;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background: darken(v.$color-accent, 8%);
+    border-color: darken(v.$color-accent, 8%);
+    box-shadow: 0 4px 16px rgba(v.$color-accent, 0.35);
+  }
+}
+
+.btn-outline-primary {
+  color: v.$color-accent;
+  border-color: v.$color-accent;
+  border-radius: v.$radius-full;
+  font-weight: 600;
+
+  &:hover {
+    background: v.$color-accent;
+    border-color: v.$color-accent;
+  }
+}
+
+// 4. Custom Badge Bootstrap
+.badge {
+  border-radius: v.$radius-full;
+  font-family: v.$font-body;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: v.$spacing-xs v.$spacing-sm;
+
+  &.bg-primary {
+    background: v.$color-accent !important;
+  }
+}
+
+// 5. Custom Alert Bootstrap
+.alert {
+  border: none;
+  border-radius: v.$radius-lg;
+  border-left: 4px solid;
+  font-family: v.$font-body;
+
+  &-success {
+    border-left-color: #198754;
+    background: rgba(25, 135, 84, 0.08);
+    color: #0d5e3a;
+  }
+
+  &-danger {
+    border-left-color: v.$color-accent;
+    background: rgba(v.$color-accent, 0.08);
+    color: darken(v.$color-accent, 20%);
+  }
+
+  &-info {
+    border-left-color: v.$color-surface;
+    background: rgba(v.$color-surface, 0.08);
+    color: darken(v.$color-surface, 10%);
+  }
+}
+
+// 6. Custom Modal Bootstrap
+.modal {
+  &-content {
+    border: none;
+    border-radius: v.$radius-xl;
+    box-shadow: v.$shadow-lg;
+    overflow: hidden;
+  }
+
+  &-header {
+    background: v.$color-primary;
+    color: white;
+    border: none;
+    padding: v.$spacing-lg v.$spacing-xl;
+
+    .btn-close {
+      filter: invert(1);
+    }
+
+    .modal-title {
+      font-family: v.$font-display;
+      font-weight: 700;
+    }
+  }
+
+  &-body {
+    padding: v.$spacing-xl;
+  }
+
+  &-footer {
+    border-top: 1px solid v.$color-border;
+    padding: v.$spacing-md v.$spacing-xl;
+    background: v.$color-bg;
+  }
+}
+
+// 7. Custom Form Controls
+.form-control,
+.form-select {
+  border: 2px solid v.$color-border;
+  border-radius: v.$radius-md;
+  font-family: v.$font-body;
+  color: v.$color-text-primary;
+  background: v.$color-bg;
+  padding: v.$spacing-sm v.$spacing-md;
+  transition: border-color v.$transition-fast, box-shadow v.$transition-fast;
+
+  &:focus {
+    border-color: v.$color-accent;
+    box-shadow: 0 0 0 4px rgba(v.$color-accent, 0.12);
+    background: white;
+    outline: none;
+  }
+}
+
+// ---- Footer ----
+.app-footer {
+  background: v.$color-primary;
+  color: rgba(white, 0.6);
+  padding: v.$spacing-xl 0;
+  font-size: v.$font-size-sm;
+  text-align: center;
+
+  a {
+    color: v.$color-accent;
+
+    &:hover {
+      color: v.$color-accent-light;
+    }
+  }
+
+  &__brand {
+    font-family: v.$font-display;
+    font-size: v.$font-size-xl;
+    font-weight: 800;
+    color: white;
+    margin-bottom: v.$spacing-sm;
+  }
+}
+
+// ---- Toast Notification ----
+.toast-container {
+  position: fixed;
+  bottom: v.$spacing-xl;
+  right: v.$spacing-xl;
+  z-index: 9999;
+}
+
+.toast {
+  border: none;
+  border-radius: v.$radius-lg;
+  box-shadow: v.$shadow-lg;
+  font-family: v.$font-body;
+  min-width: 300px;
+
+  &-header {
+    background: v.$color-primary;
+    color: white;
+    border-bottom: none;
+    border-radius: v.$radius-lg v.$radius-lg 0 0;
+    padding: v.$spacing-sm v.$spacing-md;
+
+    .btn-close {
+      filter: invert(1);
+    }
+  }
+
+  &-body {
+    background: v.$color-card-bg;
+    border-radius: 0 0 v.$radius-lg v.$radius-lg;
+    padding: v.$spacing-md;
+  }
+}

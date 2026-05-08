@@ -1,0 +1,186 @@
+// =============================================
+// _cards.scss — Story Card Styles
+// =============================================
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// ---- Story Card ----
+.story-card {
+  @include m.card-base;
+  opacity: 0;
+
+  &.animate-in {
+    opacity: 1;
+  }
+
+  // ---- Image Wrapper ----
+  &__img-wrapper {
+    position: relative;
+    padding-top: 62%;
+    overflow: hidden;
+    background: v.$color-primary;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform v.$transition-slow;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(transparent, rgba(v.$color-primary, 0.6));
+      pointer-events: none;
+    }
+  }
+
+  &:hover &__img-wrapper img {
+    transform: scale(1.05);
+  }
+
+  // ---- Badge on Image ----
+  &__category {
+    position: absolute;
+    top: v.$spacing-md;
+    left: v.$spacing-md;
+    padding: v.$spacing-xs v.$spacing-sm;
+    background: v.$color-accent;
+    color: white;
+    border-radius: v.$radius-full;
+    font-size: v.$font-size-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    z-index: 1;
+  }
+
+  // ---- Author Avatar on Image ----
+  &__author-avatar {
+    position: absolute;
+    bottom: -20px;
+    right: v.$spacing-md;
+    @include m.avatar(44px);
+    border: 3px solid white;
+    box-shadow: v.$shadow-sm;
+    z-index: 1;
+    background: v.$color-surface;
+    @include m.flex-center;
+    color: white;
+    font-family: v.$font-display;
+    font-size: v.$font-size-base;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  // ---- Body ----
+  &__body {
+    padding: v.$spacing-xl v.$spacing-lg v.$spacing-lg;
+  }
+
+  &__meta {
+    @include m.flex-between;
+    margin-bottom: v.$spacing-sm;
+  }
+
+  &__author-name {
+    font-weight: 600;
+    font-size: v.$font-size-sm;
+    color: v.$color-text-primary;
+  }
+
+  &__date {
+    font-size: v.$font-size-xs;
+    color: v.$color-text-muted;
+    @include m.flex-center;
+    gap: v.$spacing-xs;
+
+    i {
+      color: v.$color-accent;
+    }
+  }
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: v.$font-size-lg;
+    font-weight: 700;
+    color: v.$color-text-primary;
+    margin-bottom: v.$spacing-sm;
+    @include m.truncate(2);
+    line-height: 1.35;
+  }
+
+  &__description {
+    font-size: v.$font-size-sm;
+    color: v.$color-text-secondary;
+    @include m.truncate(3);
+    line-height: 1.65;
+    margin-bottom: v.$spacing-md;
+  }
+
+  // ---- Footer ----
+  &__footer {
+    @include m.flex-between;
+    padding-top: v.$spacing-md;
+    border-top: 1px solid v.$color-border;
+  }
+
+  &__read-more {
+    @include m.flex-center;
+    gap: v.$spacing-xs;
+    font-size: v.$font-size-sm;
+    font-weight: 600;
+    color: v.$color-accent;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    transition: gap v.$transition-fast;
+
+    &:hover {
+      gap: v.$spacing-sm;
+    }
+  }
+}
+
+// ---- Stories Grid ----
+.stories-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$spacing-xl;
+
+  @include m.respond-to('sm') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-to('lg') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include m.respond-to('xl') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// ---- Hero Story Card (Featured) ----
+.story-card--featured {
+  grid-column: 1 / -1;
+
+  @include m.respond-to('lg') {
+    grid-column: span 2;
+  }
+
+  .story-card__img-wrapper {
+    padding-top: 45%;
+  }
+
+  .story-card__title {
+    font-size: v.$font-size-2xl;
+  }
+}

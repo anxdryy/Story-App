@@ -1,0 +1,148 @@
+// =============================================
+// _navbar.scss — Navigation Bar Styles
+// =============================================
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.app-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  @include m.glass-effect;
+  border-bottom: 1px solid rgba(v.$color-border, 0.6);
+  padding: v.$spacing-md 0;
+  transition: box-shadow v.$transition-base;
+
+  &.scrolled {
+    box-shadow: v.$shadow-md;
+  }
+
+  // ---- Brand ----
+  &__brand {
+    @include m.flex-center;
+    gap: v.$spacing-sm;
+    font-family: v.$font-display;
+    font-size: v.$font-size-xl;
+    font-weight: 800;
+    color: v.$color-text-primary;
+    text-decoration: none;
+
+    &:hover {
+      color: v.$color-accent;
+    }
+
+    &-icon {
+      width: 36px;
+      height: 36px;
+      background: v.$color-accent;
+      border-radius: v.$radius-md;
+      @include m.flex-center;
+      color: white;
+      font-size: v.$font-size-base;
+    }
+  }
+
+  // ---- Nav Links ----
+  &__links {
+    @include m.flex-center;
+    gap: v.$spacing-xs;
+    list-style: none;
+
+    li a {
+      display: block;
+      padding: v.$spacing-sm v.$spacing-md;
+      color: v.$color-text-secondary;
+      font-weight: 500;
+      border-radius: v.$radius-full;
+      transition: background v.$transition-fast, color v.$transition-fast;
+
+      &:hover,
+      &.active {
+        background: rgba(v.$color-accent, 0.08);
+        color: v.$color-accent;
+      }
+
+      i {
+        margin-right: v.$spacing-xs;
+      }
+    }
+  }
+
+  // ---- Actions ----
+  &__actions {
+    @include m.flex-center;
+    gap: v.$spacing-sm;
+  }
+
+  // ---- Language Switch ----
+  &__lang {
+    @include m.flex-center;
+    gap: v.$spacing-xs;
+    padding: v.$spacing-xs v.$spacing-sm;
+    background: rgba(v.$color-primary, 0.05);
+    border-radius: v.$radius-full;
+    font-size: v.$font-size-xs;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    color: v.$color-text-secondary;
+    transition: background v.$transition-fast;
+
+    &:hover {
+      background: rgba(v.$color-accent, 0.1);
+      color: v.$color-accent;
+    }
+  }
+
+  // ---- Add Story CTA ----
+  &__cta {
+    @include m.button-base(v.$color-accent);
+    padding: v.$spacing-sm v.$spacing-lg;
+  }
+}
+
+// ---- Offcanvas Custom ----
+.offcanvas {
+  &-header {
+    background: v.$color-primary;
+    color: white;
+    padding: v.$spacing-lg v.$spacing-xl;
+
+    .offcanvas-title {
+      font-family: v.$font-display;
+      font-weight: 800;
+      font-size: v.$font-size-xl;
+    }
+
+    .btn-close {
+      filter: invert(1);
+    }
+  }
+
+  &-body {
+    padding: v.$spacing-xl;
+    background: v.$color-bg;
+
+    // Nav items in offcanvas
+    .nav-link {
+      padding: v.$spacing-md;
+      border-radius: v.$radius-md;
+      font-weight: 500;
+      color: v.$color-text-primary;
+      transition: background v.$transition-fast;
+      @include m.flex-between;
+
+      &:hover,
+      &.active {
+        background: rgba(v.$color-accent, 0.08);
+        color: v.$color-accent;
+      }
+    }
+
+    // Divider
+    hr {
+      border-color: v.$color-border;
+      margin: v.$spacing-md 0;
+    }
+  }
+}

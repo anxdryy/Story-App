@@ -1,0 +1,251 @@
+// =============================================
+// _forms.scss — Form & Input Styles
+// =============================================
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// ---- Form Container ----
+.form-page {
+  min-height: calc(100vh - 80px);
+  padding: v.$spacing-3xl 0;
+  background: linear-gradient(135deg, v.$color-bg 0%, #ede8e0 100%);
+}
+
+.form-wrapper {
+  background: v.$color-card-bg;
+  border-radius: v.$radius-xl;
+  box-shadow: v.$shadow-lg;
+  overflow: hidden;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.form-header {
+  background: linear-gradient(135deg, v.$color-primary 0%, v.$color-surface 100%);
+  padding: v.$spacing-2xl v.$spacing-3xl;
+  color: white;
+
+  &__eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: v.$font-size-xs;
+    font-weight: 700;
+    color: rgba(white, 0.6);
+    margin-bottom: v.$spacing-sm;
+  }
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: v.$font-size-3xl;
+    font-weight: 800;
+    color: white;
+    margin: 0;
+  }
+
+  &__subtitle {
+    color: rgba(white, 0.7);
+    margin-top: v.$spacing-sm;
+    font-size: v.$font-size-sm;
+  }
+}
+
+.form-body {
+  padding: v.$spacing-2xl v.$spacing-3xl;
+
+  @media (max-width: v.$breakpoint-md) {
+    padding: v.$spacing-xl v.$spacing-lg;
+  }
+}
+
+// ---- Custom Form Controls ----
+.form-group-custom {
+  margin-bottom: v.$spacing-xl;
+
+  .form-label {
+    font-weight: 600;
+    font-size: v.$font-size-sm;
+    color: v.$color-text-primary;
+    margin-bottom: v.$spacing-sm;
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-xs;
+
+    i {
+      color: v.$color-accent;
+    }
+  }
+
+  .form-control,
+  .form-select {
+    border: 2px solid v.$color-border;
+    border-radius: v.$radius-md;
+    padding: v.$spacing-md v.$spacing-lg;
+    font-family: v.$font-body;
+    font-size: v.$font-size-base;
+    color: v.$color-text-primary;
+    background: v.$color-bg;
+    transition:
+      border-color v.$transition-fast,
+      box-shadow v.$transition-fast,
+      background v.$transition-fast;
+
+    &:focus {
+      border-color: v.$color-accent;
+      box-shadow: 0 0 0 4px rgba(v.$color-accent, 0.12);
+      background: white;
+      outline: none;
+    }
+
+    // Bootstrap validation states with Ampersand
+    &.is-valid {
+      border-color: #198754;
+      background-image: none;
+
+      &:focus {
+        box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.12);
+      }
+    }
+
+    &.is-invalid {
+      border-color: v.$color-accent;
+      background-image: none;
+
+      &:focus {
+        box-shadow: 0 0 0 4px rgba(v.$color-accent, 0.12);
+      }
+    }
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.6;
+  }
+
+  .valid-feedback,
+  .invalid-feedback {
+    font-size: v.$font-size-xs;
+    font-weight: 500;
+    margin-top: v.$spacing-xs;
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-xs;
+  }
+}
+
+// ---- Photo Upload Zone ----
+.photo-upload {
+  border: 2px dashed v.$color-border;
+  border-radius: v.$radius-lg;
+  padding: v.$spacing-2xl;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color v.$transition-base,
+    background v.$transition-base;
+  position: relative;
+  background: v.$color-bg;
+
+  &:hover,
+  &.drag-over {
+    border-color: v.$color-accent;
+    background: rgba(v.$color-accent, 0.03);
+  }
+
+  &__icon {
+    font-size: 3rem;
+    color: v.$color-text-muted;
+    margin-bottom: v.$spacing-md;
+    display: block;
+    transition: color v.$transition-fast;
+  }
+
+  &:hover &__icon {
+    color: v.$color-accent;
+  }
+
+  &__text {
+    font-weight: 600;
+    color: v.$color-text-secondary;
+    margin-bottom: v.$spacing-xs;
+  }
+
+  &__hint {
+    font-size: v.$font-size-xs;
+    color: v.$color-text-muted;
+  }
+
+  &__input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  // Preview
+  &__preview {
+    display: none;
+    position: relative;
+
+    img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: v.$radius-md;
+    }
+
+    &-remove {
+      position: absolute;
+      top: v.$spacing-sm;
+      right: v.$spacing-sm;
+      width: 32px;
+      height: 32px;
+      background: v.$color-accent;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      @include m.flex-center;
+      cursor: pointer;
+      font-size: v.$font-size-sm;
+      box-shadow: v.$shadow-sm;
+    }
+  }
+
+  &.has-preview &__icon,
+  &.has-preview &__text,
+  &.has-preview &__hint {
+    display: none;
+  }
+
+  &.has-preview &__preview {
+    display: block;
+  }
+}
+
+// ---- Submit Button ----
+.btn-submit {
+  @include m.button-base(v.$color-accent);
+  width: 100%;
+  justify-content: center;
+  padding: v.$spacing-md v.$spacing-xl;
+  font-size: v.$font-size-base;
+  border-radius: v.$radius-md;
+}
+
+// ---- Character Count ----
+.char-count {
+  font-size: v.$font-size-xs;
+  color: v.$color-text-muted;
+  text-align: right;
+  margin-top: v.$spacing-xs;
+
+  &.warning {
+    color: v.$color-gold;
+  }
+
+  &.danger {
+    color: v.$color-accent;
+  }
+}

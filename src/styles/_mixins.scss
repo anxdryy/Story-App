@@ -1,0 +1,135 @@
+// =============================================
+// _mixins.scss — Sass Mixins Module
+// =============================================
+@use 'variables' as v;
+
+// ---- Responsive Breakpoints ----
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: v.$breakpoint-sm) { @content; }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: v.$breakpoint-md) { @content; }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: v.$breakpoint-lg) { @content; }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: v.$breakpoint-xl) { @content; }
+  }
+}
+
+// ---- Flexbox Helpers ----
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// ---- Card Base Style ----
+@mixin card-base {
+  background: v.$color-card-bg;
+  border-radius: v.$radius-xl;
+  box-shadow: v.$shadow-card;
+  overflow: hidden;
+  transition: transform v.$transition-base, box-shadow v.$transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: v.$shadow-lg;
+  }
+}
+
+// ---- Button Base ----
+@mixin button-base($bg, $color: #fff) {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$spacing-sm;
+  padding: v.$spacing-sm v.$spacing-lg;
+  background: $bg;
+  color: $color;
+  border: none;
+  border-radius: v.$radius-full;
+  font-family: v.$font-body;
+  font-weight: 600;
+  font-size: v.$font-size-sm;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter v.$transition-fast, transform v.$transition-fast;
+
+  &:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ---- Text Truncation ----
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// ---- Section Header ----
+@mixin section-header {
+  font-family: v.$font-display;
+  font-size: v.$font-size-3xl;
+  font-weight: 800;
+  color: v.$color-text-primary;
+  line-height: 1.2;
+  position: relative;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 4px;
+    background: v.$color-accent;
+    border-radius: v.$radius-full;
+    margin-top: v.$spacing-sm;
+  }
+}
+
+// ---- Glass Effect ----
+@mixin glass-effect {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+// ---- Avatar ----
+@mixin avatar($size: 40px) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+// ---- Gradient Text ----
+@mixin gradient-text($from, $to) {
+  background: linear-gradient(135deg, $from, $to);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
